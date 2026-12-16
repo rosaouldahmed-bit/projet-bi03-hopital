@@ -17,4 +17,4 @@ Projet de Business Intelligence pour le domaine hospitalier.
 - SSMS
 - SSIS
 - SSAS
-- Power BI (si utilisé)
+- Power BI 

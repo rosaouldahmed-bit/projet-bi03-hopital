@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="Pkg_01_Source_ODS"
   DTS:PackageType="5"
-  DTS:VersionBuild="7"
-  DTS:VersionGUID="{03ADCBA0-7F47-4227-82CE-7603530A50A7}">
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{02D2DA63-F889-46A3-B82C-1B9C441CA569}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -30,7 +30,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="C:\TP_Hopital\enquetes_satisfaction_hopital.csv">
+          DTS:ConnectionString="C:\Users\DELL\Documents\GitHub\projet-bi03-hopital\01_Base_de_donnees\enquetes_satisfaction_hopital.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ref_Enquete"
-              DTS:DTSID="{26923AB2-A15D-4232-87F8-5B51CE20B629}"
+              DTS:DTSID="{E383E396-EFD8-491A-A46F-762ED5D5C328}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ref_Consultation"
-              DTS:DTSID="{2F2E81B1-5A9A-4149-A8CC-7ACB11253924}"
+              DTS:DTSID="{54E01624-C978-46F2-9EC7-17FB636A195A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -57,7 +57,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Code_Service"
-              DTS:DTSID="{B1FACDC2-BDF5-4D56-A48B-5DB94A62ED7E}"
+              DTS:DTSID="{0D190A9C-935D-4239-864D-0A7DF03F162C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,7 +66,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Date_Enquete"
-              DTS:DTSID="{337906E7-713D-4664-8F20-B9A7A39707F0}"
+              DTS:DTSID="{74F0AD64-4FA5-46B1-BCFC-B5A1EEDF4CB1}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Note_Accueil"
-              DTS:DTSID="{066CA700-2DFC-49F8-B68C-5BACBB773444}"
+              DTS:DTSID="{56BC01FA-B4B7-45DD-A9D6-8788BAFE835C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -84,7 +84,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Note_Attente"
-              DTS:DTSID="{C0B0B99A-6C2C-4E14-969E-1D93FC2C71A0}"
+              DTS:DTSID="{A3E3D6CF-A8FD-4D53-8FC5-7F3DCB8182F6}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -93,7 +93,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Note_Prise_Charge"
-              DTS:DTSID="{38004FA2-4DCA-44C7-9CA3-25BCD2B21D10}"
+              DTS:DTSID="{89B586CD-FDF1-4072-BB82-40A786B035DB}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -102,7 +102,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Appreciation_Globale"
-              DTS:DTSID="{0CD10D88-0BC1-47CF-9D77-4D529904C500}"
+              DTS:DTSID="{E13AA232-4695-4581-9645-F14AE0E3C349}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -3100,13 +3100,17 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="156,41.6"
-          Id="Package\SQL - Vider ODS"
-          TopLeft="21.9285714635435,5.5" />
+          Size="165.5,41.5"
+          Id="Package\DFT CSV enquetes"
+          TopLeft="257.642857615741,20.9705882480297" />
         <NodeLayout
-          Size="184,41.6"
+          Size="184,41.5"
           Id="Package\DFT Tables OLTP-ODS"
           TopLeft="25.7142857690247,152.941176336529" />
+        <NodeLayout
+          Size="156,41.5"
+          Id="Package\SQL - Vider ODS"
+          TopLeft="21.9285714635435,5.5" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
           TopLeft="99.9285714635435,47.1">
@@ -3141,10 +3145,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="165.6,41.6"
-          Id="Package\DFT CSV enquetes"
-          TopLeft="257.642857615741,20.9705882480297" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
           TopLeft="177.928571463544,26.3">
@@ -3183,432 +3183,20 @@
     </LayoutInfo>
   </Package>
   <TaskHost
-    design-time-name="Package\DFT Tables OLTP-ODS">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="98.4,41.6"
-          Id="Package\DFT Tables OLTP-ODS\Pole"
-          TopLeft="10.5000000106437,23.9" />
-        <NodeLayout
-          Size="124.8,41.6"
-          Id="Package\DFT Tables OLTP-ODS\ODS_Pole"
-          TopLeft="10.4999999467815,121.958823469756" />
-        <EdgeLayout
-          Id="Package\DFT Tables OLTP-ODS.Paths[Sortie de source OLE DB]"
-          TopLeft="59.7000000106437,65.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="13.1999999361379,56.4588234697556"
-              Start="0,0"
-              End="13.1999999361379,48.9588234697556">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,24.2294117348778" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,24.2294117348778"
-                    Point2="0,28.2294117348778"
-                    Point3="4,28.2294117348778" />
-                  <mssgle:LineSegment
-                    End="9.19999993613786,28.2294117348778" />
-                  <mssgle:CubicBezierSegment
-                    Point1="9.19999993613786,28.2294117348778"
-                    Point2="13.1999999361379,28.2294117348778"
-                    Point3="13.1999999361379,32.2294117348778" />
-                  <mssgle:LineSegment
-                    End="13.1999999361379,48.9588234697556" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="112,41.6"
-          Id="Package\DFT Tables OLTP-ODS\Service"
-          TopLeft="212.142857658316,32.9294117519703" />
-        <NodeLayout
-          Size="138.4,41.6"
-          Id="Package\DFT Tables OLTP-ODS\ODS_Service"
-          TopLeft="235.000000500253,132.517646985091" />
-        <EdgeLayout
-          Id="Package\DFT Tables OLTP-ODS.Paths[Sortie de source OLE DB1]"
-          TopLeft="268.142857658316,74.5294117519703">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="36.0571428419376,57.9882352331209"
-              Start="0,0"
-              End="36.0571428419376,50.4882352331209">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,24.9941176165604" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,24.9941176165604"
-                    Point2="0,28.9941176165604"
-                    Point3="4,28.9941176165604" />
-                  <mssgle:LineSegment
-                    End="32.0571428419376,28.9941176165604" />
-                  <mssgle:CubicBezierSegment
-                    Point1="32.0571428419376,28.9941176165604"
-                    Point2="36.0571428419376,28.9941176165604"
-                    Point3="36.0571428419376,32.9941176165604" />
-                  <mssgle:LineSegment
-                    End="36.0571428419376,50.4882352331209" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="116.8,41.6"
-          Id="Package\DFT Tables OLTP-ODS\Medecin"
-          TopLeft="429.071429473101,34.1882351761459" />
-        <NodeLayout
-          Size="143.2,41.6"
-          Id="Package\DFT Tables OLTP-ODS\ODS_Medecin"
-          TopLeft="429.071429409239,132.247058645901" />
-        <EdgeLayout
-          Id="Package\DFT Tables OLTP-ODS.Paths[Sortie de source OLE DB2]"
-          TopLeft="487.471429473101,75.7882351761459">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="13.1999999361379,56.4588234697556"
-              Start="0,0"
-              End="13.1999999361379,48.9588234697556">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,24.2294117348778" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,24.2294117348778"
-                    Point2="0,28.2294117348778"
-                    Point3="4,28.2294117348778" />
-                  <mssgle:LineSegment
-                    End="9.19999993613789,28.2294117348778" />
-                  <mssgle:CubicBezierSegment
-                    Point1="9.19999993613789,28.2294117348778"
-                    Point2="13.1999999361379,28.2294117348778"
-                    Point3="13.1999999361379,32.2294117348778" />
-                  <mssgle:LineSegment
-                    End="13.1999999361379,48.9588234697556" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="136.8,41.6"
-          Id="Package\DFT Tables OLTP-ODS\Consultation"
-          TopLeft="450.785715156976,201.411764687114" />
-        <NodeLayout
-          Size="163.2,41.6"
-          Id="Package\DFT Tables OLTP-ODS\ODS_Consultation"
-          TopLeft="450.785715093114,299.470588156869" />
-        <EdgeLayout
-          Id="Package\DFT Tables OLTP-ODS.Paths[Sortie de source OLE DB3]"
-          TopLeft="519.185715156976,243.011764687114">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="13.1999999361379,56.4588234697548"
-              Start="0,0"
-              End="13.1999999361379,48.9588234697548">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,24.2294117348774" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,24.2294117348774"
-                    Point2="0,28.2294117348774"
-                    Point3="4,28.2294117348774" />
-                  <mssgle:LineSegment
-                    End="9.19999993613794,28.2294117348774" />
-                  <mssgle:CubicBezierSegment
-                    Point1="9.19999993613794,28.2294117348774"
-                    Point2="13.1999999361379,28.2294117348774"
-                    Point3="13.1999999361379,32.2294117348774" />
-                  <mssgle:LineSegment
-                    End="13.1999999361379,48.9588234697548" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="141.6,41.6"
-          Id="Package\DFT Tables OLTP-ODS\Rendez_Vous"
-          TopLeft="245.500000510897,208.058823583706" />
-        <NodeLayout
-          Size="168,41.6"
-          Id="Package\DFT Tables OLTP-ODS\ODS_Rendez_Vous"
-          TopLeft="245.500000447035,306.117647053462" />
-        <EdgeLayout
-          Id="Package\DFT Tables OLTP-ODS.Paths[Sortie de source OLE DB4]"
-          TopLeft="316.300000510897,249.658823583706">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="13.1999999361378,56.4588234697563"
-              Start="0,0"
-              End="13.1999999361378,48.9588234697563">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,24.2294117348781" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,24.2294117348781"
-                    Point2="0,28.2294117348781"
-                    Point3="4,28.2294117348781" />
-                  <mssgle:LineSegment
-                    End="9.19999993613783,28.2294117348781" />
-                  <mssgle:CubicBezierSegment
-                    Point1="9.19999993613783,28.2294117348781"
-                    Point2="13.1999999361378,28.2294117348781"
-                    Point3="13.1999999361378,32.2294117348781" />
-                  <mssgle:LineSegment
-                    End="13.1999999361378,48.9588234697563" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="111.2,41.6"
-          Id="Package\DFT Tables OLTP-ODS\Patient"
-          TopLeft="37.6428572112809,201.705882582852" />
-        <NodeLayout
-          Size="137.6,41.6"
-          Id="Package\DFT Tables OLTP-ODS\ODS_Patient"
-          TopLeft="37.6428571474188,299.764706052609" />
-        <EdgeLayout
-          Id="Package\DFT Tables OLTP-ODS.Paths[Sortie de source OLE DB5]"
-          TopLeft="93.2428572112809,243.305882582852">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="13.1999999361379,56.4588234697569"
-              Start="0,0"
-              End="13.1999999361379,48.9588234697569">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,24.2294117348784" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,24.2294117348784"
-                    Point2="0,28.2294117348784"
-                    Point3="4,28.2294117348784" />
-                  <mssgle:LineSegment
-                    End="9.19999993613791,28.2294117348784" />
-                  <mssgle:CubicBezierSegment
-                    Point1="9.19999993613791,28.2294117348784"
-                    Point2="13.1999999361379,28.2294117348784"
-                    Point3="13.1999999361379,32.2294117348784" />
-                  <mssgle:LineSegment
-                    End="13.1999999361379,48.9588234697569" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT Tables OLTP-ODS\Pole">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT Tables OLTP-ODS\ODS_Pole">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT Tables OLTP-ODS\Service">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT Tables OLTP-ODS\ODS_Service">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT Tables OLTP-ODS\Medecin">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT Tables OLTP-ODS\ODS_Medecin">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT Tables OLTP-ODS\Consultation">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT Tables OLTP-ODS\ODS_Consultation">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT Tables OLTP-ODS\Rendez_Vous">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT Tables OLTP-ODS\ODS_Rendez_Vous">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT Tables OLTP-ODS\Patient">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT Tables OLTP-ODS\ODS_Patient">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
     design-time-name="Package\DFT CSV enquetes">
     <LayoutInfo>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="178.4,41.6"
+          Size="178.5,41.5"
           Id="Package\DFT CSV enquetes\Source du fichier plat"
           TopLeft="5.5,5.5" />
         <NodeLayout
-          Size="188,41.6"
+          Size="179,41.5"
+          Id="Package\DFT CSV enquetes\Destination OLE DB 1"
+          TopLeft="263.499996602535,21.5000002086163" />
+        <NodeLayout
+          Size="188,41.5"
           Id="Package\DFT CSV enquetes\Conversion de données"
           TopLeft="35.5,113.499998837709" />
         <EdgeLayout
@@ -3645,10 +3233,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="179.2,41.6"
-          Id="Package\DFT CSV enquetes\Destination OLE DB 1"
-          TopLeft="263.499996602535,21.5000002086163" />
         <EdgeLayout
           Id="Package\DFT CSV enquetes.Paths[Sortie de conversion de données]"
           TopLeft="159.5,113.499998837709">
@@ -3688,6 +3272,434 @@
   </TaskHost>
   <PipelineComponentMetadata
     design-time-name="Package\DFT CSV enquetes\Destination OLE DB 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT Tables OLTP-ODS">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="124.8,41.6"
+          Id="Package\DFT Tables OLTP-ODS\ODS_Pole"
+          TopLeft="10.4999999467815,121.958823469756" />
+        <NodeLayout
+          Size="163.2,41.6"
+          Id="Package\DFT Tables OLTP-ODS\ODS_Consultation"
+          TopLeft="450.785715093114,299.470588156869" />
+        <NodeLayout
+          Size="98.4,41.6"
+          Id="Package\DFT Tables OLTP-ODS\Pole"
+          TopLeft="10.5000000106437,23.9" />
+        <NodeLayout
+          Size="143.2,41.6"
+          Id="Package\DFT Tables OLTP-ODS\ODS_Medecin"
+          TopLeft="429.071429409239,132.247058645901" />
+        <NodeLayout
+          Size="168,41.6"
+          Id="Package\DFT Tables OLTP-ODS\ODS_Rendez_Vous"
+          TopLeft="245.500000447035,306.117647053462" />
+        <NodeLayout
+          Size="138.4,41.6"
+          Id="Package\DFT Tables OLTP-ODS\ODS_Service"
+          TopLeft="235.000000500253,132.517646985091" />
+        <NodeLayout
+          Size="111.2,41.6"
+          Id="Package\DFT Tables OLTP-ODS\Patient"
+          TopLeft="37.6428572112809,201.705882582852" />
+        <NodeLayout
+          Size="112,41.6"
+          Id="Package\DFT Tables OLTP-ODS\Service"
+          TopLeft="212.142857658316,32.9294117519703" />
+        <NodeLayout
+          Size="137.6,41.6"
+          Id="Package\DFT Tables OLTP-ODS\ODS_Patient"
+          TopLeft="37.6428571474188,299.764706052609" />
+        <NodeLayout
+          Size="141.6,41.6"
+          Id="Package\DFT Tables OLTP-ODS\Rendez_Vous"
+          TopLeft="245.500000510897,208.058823583706" />
+        <NodeLayout
+          Size="136.8,41.6"
+          Id="Package\DFT Tables OLTP-ODS\Consultation"
+          TopLeft="450.785715156976,201.411764687114" />
+        <NodeLayout
+          Size="116.8,41.6"
+          Id="Package\DFT Tables OLTP-ODS\Medecin"
+          TopLeft="429.071429473101,34.1882351761459" />
+        <EdgeLayout
+          Id="Package\DFT Tables OLTP-ODS.Paths[Sortie de source OLE DB5]"
+          TopLeft="93.2428572112809,243.305882582852">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.1999999361379,56.4588234697569"
+              Start="0,0"
+              End="13.1999999361379,48.9588234697569">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.2294117348784" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.2294117348784"
+                    Point2="0,28.2294117348784"
+                    Point3="4,28.2294117348784" />
+                  <mssgle:LineSegment
+                    End="9.19999993613791,28.2294117348784" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.19999993613791,28.2294117348784"
+                    Point2="13.1999999361379,28.2294117348784"
+                    Point3="13.1999999361379,32.2294117348784" />
+                  <mssgle:LineSegment
+                    End="13.1999999361379,48.9588234697569" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Tables OLTP-ODS.Paths[Sortie de source OLE DB4]"
+          TopLeft="316.300000510897,249.658823583706">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.1999999361378,56.4588234697563"
+              Start="0,0"
+              End="13.1999999361378,48.9588234697563">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.2294117348781" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.2294117348781"
+                    Point2="0,28.2294117348781"
+                    Point3="4,28.2294117348781" />
+                  <mssgle:LineSegment
+                    End="9.19999993613783,28.2294117348781" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.19999993613783,28.2294117348781"
+                    Point2="13.1999999361378,28.2294117348781"
+                    Point3="13.1999999361378,32.2294117348781" />
+                  <mssgle:LineSegment
+                    End="13.1999999361378,48.9588234697563" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Tables OLTP-ODS.Paths[Sortie de source OLE DB3]"
+          TopLeft="519.185715156976,243.011764687114">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.1999999361379,56.4588234697548"
+              Start="0,0"
+              End="13.1999999361379,48.9588234697548">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.2294117348774" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.2294117348774"
+                    Point2="0,28.2294117348774"
+                    Point3="4,28.2294117348774" />
+                  <mssgle:LineSegment
+                    End="9.19999993613794,28.2294117348774" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.19999993613794,28.2294117348774"
+                    Point2="13.1999999361379,28.2294117348774"
+                    Point3="13.1999999361379,32.2294117348774" />
+                  <mssgle:LineSegment
+                    End="13.1999999361379,48.9588234697548" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Tables OLTP-ODS.Paths[Sortie de source OLE DB2]"
+          TopLeft="487.471429473101,75.7882351761459">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.1999999361379,56.4588234697556"
+              Start="0,0"
+              End="13.1999999361379,48.9588234697556">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.2294117348778" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.2294117348778"
+                    Point2="0,28.2294117348778"
+                    Point3="4,28.2294117348778" />
+                  <mssgle:LineSegment
+                    End="9.19999993613789,28.2294117348778" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.19999993613789,28.2294117348778"
+                    Point2="13.1999999361379,28.2294117348778"
+                    Point3="13.1999999361379,32.2294117348778" />
+                  <mssgle:LineSegment
+                    End="13.1999999361379,48.9588234697556" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Tables OLTP-ODS.Paths[Sortie de source OLE DB1]"
+          TopLeft="268.142857658316,74.5294117519703">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="36.0571428419376,57.9882352331209"
+              Start="0,0"
+              End="36.0571428419376,50.4882352331209">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.9941176165604" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.9941176165604"
+                    Point2="0,28.9941176165604"
+                    Point3="4,28.9941176165604" />
+                  <mssgle:LineSegment
+                    End="32.0571428419376,28.9941176165604" />
+                  <mssgle:CubicBezierSegment
+                    Point1="32.0571428419376,28.9941176165604"
+                    Point2="36.0571428419376,28.9941176165604"
+                    Point3="36.0571428419376,32.9941176165604" />
+                  <mssgle:LineSegment
+                    End="36.0571428419376,50.4882352331209" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Tables OLTP-ODS.Paths[Sortie de source OLE DB]"
+          TopLeft="59.7000000106437,65.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.1999999361379,56.4588234697556"
+              Start="0,0"
+              End="13.1999999361379,48.9588234697556">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.2294117348778" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.2294117348778"
+                    Point2="0,28.2294117348778"
+                    Point3="4,28.2294117348778" />
+                  <mssgle:LineSegment
+                    End="9.19999993613786,28.2294117348778" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.19999993613786,28.2294117348778"
+                    Point2="13.1999999361379,28.2294117348778"
+                    Point3="13.1999999361379,32.2294117348778" />
+                  <mssgle:LineSegment
+                    End="13.1999999361379,48.9588234697556" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Tables OLTP-ODS\Patient">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Tables OLTP-ODS\ODS_Consultation">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Tables OLTP-ODS\Consultation">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Tables OLTP-ODS\ODS_Rendez_Vous">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Tables OLTP-ODS\ODS_Medecin">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Tables OLTP-ODS\ODS_Service">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Tables OLTP-ODS\ODS_Pole">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Tables OLTP-ODS\Rendez_Vous">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Tables OLTP-ODS\Medecin">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Tables OLTP-ODS\ODS_Patient">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Tables OLTP-ODS\Service">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Tables OLTP-ODS\Pole">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

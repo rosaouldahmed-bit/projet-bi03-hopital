@@ -1,0 +1,2557 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/18/2026 8:07:20 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-OS6QDR9"
+  DTS:CreatorName="DESKTOP-OS6QDR9\DELL"
+  DTS:DTSID="{D93D09A4-C7BD-4144-BC78-7B90AC72DC6F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="14348"
+  DTS:ObjectName="Pkg_02_ODS_DWH"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{6E284CBD-49FF-409A-848F-7FDBE5531288}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{29E5EE75-265C-40D7-8C45-D4C6978DD84E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="AnneeReference">
+      <DTS:VariableValue
+        DTS:DataType="3">2026</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT Dim_Date"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{5E0D2F47-B5F7-4152-A742-CE1ACA512B41}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Dim_Date"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Dim_Date\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Date]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Dim_Date\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{B0BB1168-858D-4650-AD89-8CB12B0F6920}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DWH_Hopital]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Date_Complete]"
+                      cachedDataType="dbDate"
+                      cachedName="Date_Complete"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Complete]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Date_Complete]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Date_Key]"
+                      cachedDataType="i4"
+                      cachedName="Date_Key"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Key]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Date_Key]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Annee]"
+                      cachedDataType="i2"
+                      cachedName="Annee"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Trimestre]"
+                      cachedDataType="ui1"
+                      cachedName="Trimestre"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Trimestre]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Trimestre]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Mois]"
+                      cachedDataType="ui1"
+                      cachedName="Mois"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Mois]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nom_Mois]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="12"
+                      cachedName="Nom_Mois"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Mois]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Mois]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Semaine_Annee]"
+                      cachedDataType="ui1"
+                      cachedName="Semaine_Annee"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Semaine_Annee]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Semaine_Annee]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Jour_Semaine]"
+                      cachedDataType="ui1"
+                      cachedName="Jour_Semaine"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Jour_Semaine]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Jour_Semaine]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nom_Jour]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Nom_Jour"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Jour]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Jour]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Est_Jour_Ouvre]"
+                      cachedDataType="bool"
+                      cachedName="Est_Jour_Ouvre"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Est_Jour_Ouvre]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Est_Jour_Ouvre]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Key]"
+                      dataType="i4"
+                      name="Date_Key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Complete]"
+                      dataType="dbDate"
+                      name="Date_Complete" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee]"
+                      dataType="i2"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Trimestre]"
+                      dataType="ui1"
+                      name="Trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Mois]"
+                      dataType="ui1"
+                      name="Mois" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Mois]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="Nom_Mois" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Semaine_Annee]"
+                      dataType="ui1"
+                      name="Semaine_Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Jour_Semaine]"
+                      dataType="ui1"
+                      name="Jour_Semaine" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Jour]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Nom_Jour" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Est_Jour_Ouvre]"
+                      dataType="bool"
+                      name="Est_Jour_Ouvre" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Dim_Date\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Date\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Date\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Dim_Date\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">WITH Cal AS (
+    SELECT CAST('20260101' AS DATE) AS D
+    UNION ALL
+    SELECT DATEADD(DAY, 1, D) FROM Cal WHERE D &lt; '20260630'
+)
+SELECT D AS Date_Complete,
+       YEAR(D) * 10000 + MONTH(D) * 100 + DAY(D) AS Date_Key,
+       CAST(YEAR(D) AS SMALLINT) AS Annee,
+       CAST((MONTH(D) + 2) / 3 AS TINYINT) AS Trimestre,
+       CAST(MONTH(D) AS TINYINT) AS Mois,
+       CAST(CHOOSE(MONTH(D), N'Janvier', N'Février', N'Mars', N'Avril', N'Mai', N'Juin',
+            N'Juillet', N'Août', N'Septembre', N'Octobre', N'Novembre', N'Décembre') AS VARCHAR(12)) AS Nom_Mois,
+       CAST(DATEPART(ISO_WEEK, D) AS TINYINT) AS Semaine_Annee,
+       CAST(DATEDIFF(DAY, '19000107', D) % 7 + 1 AS TINYINT) AS Jour_Semaine,
+       CAST(CHOOSE(DATEDIFF(DAY, '19000107', D) % 7 + 1, N'Dimanche', N'Lundi', N'Mardi',
+            N'Mercredi', N'Jeudi', N'Vendredi', N'Samedi') AS VARCHAR(10)) AS Nom_Jour,
+       CAST(CASE WHEN DATEDIFF(DAY, '19000107', D) % 7 BETWEEN 0 AND 4 THEN 1 ELSE 0 END AS BIT) AS Est_Jour_Ouvre
+FROM Cal
+ORDER BY D
+OPTION (MAXRECURSION 0);</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Dim_Date\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{8A8191DC-BD0E-4AEA-A52F-38ACD1AA0C95}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_ODS_Hopital]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Date_Complete]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Date_Complete]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Date_Complete]"
+                      name="Date_Complete"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Date_Key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Date_Key]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Date_Key]"
+                      name="Date_Key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Annee]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee]"
+                      name="Annee"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Trimestre]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Trimestre]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Trimestre]"
+                      name="Trimestre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Mois]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Mois]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Mois]"
+                      name="Mois"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Mois]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Mois]"
+                      length="12"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Mois]"
+                      name="Nom_Mois"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Semaine_Annee]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Semaine_Annee]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Semaine_Annee]"
+                      name="Semaine_Annee"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Jour_Semaine]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Jour_Semaine]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Jour_Semaine]"
+                      name="Jour_Semaine"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Jour]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Jour]"
+                      length="10"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Jour]"
+                      name="Nom_Jour"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Est_Jour_Ouvre]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Est_Jour_Ouvre]"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Est_Jour_Ouvre]"
+                      name="Est_Jour_Ouvre"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Date_Complete]"
+                      dataType="dbDate"
+                      name="Date_Complete" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Date_Key]"
+                      dataType="i4"
+                      name="Date_Key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Annee]"
+                      dataType="i2"
+                      name="Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Trimestre]"
+                      dataType="ui1"
+                      name="Trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Mois]"
+                      dataType="ui1"
+                      name="Mois" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Mois]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="Nom_Mois" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Semaine_Annee]"
+                      dataType="ui1"
+                      name="Semaine_Annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Jour_Semaine]"
+                      dataType="ui1"
+                      name="Jour_Semaine" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Jour]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Nom_Jour" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Est_Jour_Ouvre]"
+                      dataType="bool"
+                      name="Est_Jour_Ouvre" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Date_Complete]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Date_Complete]"
+                      name="Date_Complete" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Date_Key]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Date_Key]"
+                      name="Date_Key" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee]"
+                      dataType="i2"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee]"
+                      name="Annee" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Trimestre]"
+                      dataType="ui1"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Trimestre]"
+                      name="Trimestre" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Mois]"
+                      dataType="ui1"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Mois]"
+                      name="Mois" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Mois]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Mois]"
+                      name="Nom_Mois" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Semaine_Annee]"
+                      dataType="ui1"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Semaine_Annee]"
+                      name="Semaine_Annee" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Jour_Semaine]"
+                      dataType="ui1"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Jour_Semaine]"
+                      name="Jour_Semaine" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Jour]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Jour]"
+                      name="Nom_Jour" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Est_Jour_Ouvre]"
+                      dataType="bool"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Est_Jour_Ouvre]"
+                      name="Est_Jour_Ouvre" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Dim_Date.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT Dim_Date\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT Dim_Date\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT Dim_Medecin"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{BAF42DF4-FB77-4D60-9935-90157F4A7681}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Dim_Medecin"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Dim_Medecin\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Medecin]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Dim_Medecin\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{B0BB1168-858D-4650-AD89-8CB12B0F6920}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DWH_Hopital]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Id_Medecin]"
+                      cachedDataType="i4"
+                      cachedName="Id_Medecin"
+                      externalMetadataColumnId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Id_Medecin]"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Id_Medecin]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Matricule]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="Matricule"
+                      externalMetadataColumnId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Matricule]"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Matricule]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Grade]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="Grade"
+                      externalMetadataColumnId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Grade]"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Grade]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Code_Service]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="Code_Service"
+                      externalMetadataColumnId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Service]"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Service]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Medecin_Key]"
+                      dataType="i4"
+                      name="Medecin_Key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Id_Medecin]"
+                      dataType="i4"
+                      name="Id_Medecin" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Matricule]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Matricule" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Grade]"
+                      dataType="wstr"
+                      length="40"
+                      name="Grade" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Service]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Code_Service" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Dim_Medecin\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Medecin\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Medecin\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Medecin\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Medecin\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Dim_Medecin\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Id_Medecin, Matricule, Grade, Code_Service FROM dbo.ODS_Medecin ORDER BY Id_Medecin;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Dim_Medecin\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{8A8191DC-BD0E-4AEA-A52F-38ACD1AA0C95}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_ODS_Hopital]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Id_Medecin]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Id_Medecin]"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Id_Medecin]"
+                      name="Id_Medecin"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Matricule]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Matricule]"
+                      length="7"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Matricule]"
+                      name="Matricule"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Grade]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Grade]"
+                      length="40"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Grade]"
+                      name="Grade"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Service]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Service]"
+                      length="7"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Service]"
+                      name="Code_Service"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Id_Medecin]"
+                      dataType="i4"
+                      name="Id_Medecin" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Matricule]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Matricule" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Grade]"
+                      dataType="wstr"
+                      length="40"
+                      name="Grade" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Service]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Code_Service" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Id_Medecin]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Id_Medecin]"
+                      name="Id_Medecin" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Matricule]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Matricule]"
+                      name="Matricule" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Grade]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Grade]"
+                      name="Grade" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Service]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Service]"
+                      name="Code_Service" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Dim_Medecin.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT Dim_Medecin\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT Dim_Medecin\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT Dim_Patient"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{F3823CD1-55FC-462C-8D91-E8C53E74F69B}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Dim_Patient"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Dim_Patient\colonne derive"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="colonne derive"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Dim_Patient\colonne derive.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Dim_Patient\colonne derive.Inputs[Entrée de colonne dérivée].Columns[Annee_Naissance]"
+                      cachedDataType="i2"
+                      cachedName="Annee_Naissance"
+                      lineageId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee_Naissance]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Dim_Patient\colonne derive.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\DFT Dim_Patient\colonne derive.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Patient\colonne derive.Outputs[Sortie de colonne dérivée].Columns[Tranche_Age]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="10"
+                      lineageId="Package\DFT Dim_Patient\colonne derive.Outputs[Sortie de colonne dérivée].Columns[Tranche_Age]"
+                      name="Tranche_Age"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_STR,10,1252)((@[User::AnneeReference] - #{Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee_Naissance]}) &lt; 15 ? "0-14" : (@[User::AnneeReference] - #{Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee_Naissance]}) &lt; 30 ? "15-29" : (@[User::AnneeReference] - #{Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee_Naissance]}) &lt; 45 ? "30-44" : (@[User::AnneeReference] - #{Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee_Naissance]}) &lt; 60 ? "45-59" : "60+")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,10,1252)((@[User::AnneeReference] - Annee_Naissance) &lt; 15 ? "0-14" : (@[User::AnneeReference] - Annee_Naissance) &lt; 30 ? "15-29" : (@[User::AnneeReference] - Annee_Naissance) &lt; 45 ? "30-44" : (@[User::AnneeReference] - Annee_Naissance) &lt; 60 ? "45-59" : "60+")</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Dim_Patient\colonne derive.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\DFT Dim_Patient\colonne derive.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Patient\colonne derive.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Patient\colonne derive.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Patient\colonne derive.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Patient\colonne derive.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Dim_Patient\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Patient]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Dim_Patient\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{B0BB1168-858D-4650-AD89-8CB12B0F6920}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DWH_Hopital]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Ref_Patient]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8"
+                      cachedName="Ref_Patient"
+                      externalMetadataColumnId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Patient]"
+                      lineageId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Ref_Patient]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Sexe]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="Sexe"
+                      externalMetadataColumnId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Sexe]"
+                      lineageId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Sexe]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Annee_Naissance]"
+                      cachedDataType="i2"
+                      cachedName="Annee_Naissance"
+                      externalMetadataColumnId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee_Naissance]"
+                      lineageId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee_Naissance]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Tranche_Age]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Tranche_Age"
+                      externalMetadataColumnId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Tranche_Age]"
+                      lineageId="Package\DFT Dim_Patient\colonne derive.Outputs[Sortie de colonne dérivée].Columns[Tranche_Age]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Patient_Key]"
+                      dataType="i4"
+                      name="Patient_Key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Patient]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8"
+                      name="Ref_Patient" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Sexe]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Sexe" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Annee_Naissance]"
+                      dataType="i2"
+                      name="Annee_Naissance" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Tranche_Age]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Tranche_Age" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Dim_Patient\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Patient\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Patient\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Patient\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Patient\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Dim_Patient\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Ref_Patient, Sexe, Annee_Naissance FROM dbo.ODS_Patient ORDER BY Ref_Patient;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Dim_Patient\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{8A8191DC-BD0E-4AEA-A52F-38ACD1AA0C95}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_ODS_Hopital]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Ref_Patient]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Ref_Patient]"
+                      length="8"
+                      lineageId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Ref_Patient]"
+                      name="Ref_Patient"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Sexe]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Sexe]"
+                      length="1"
+                      lineageId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Sexe]"
+                      name="Sexe"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee_Naissance]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Annee_Naissance]"
+                      lineageId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Annee_Naissance]"
+                      name="Annee_Naissance"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Ref_Patient]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8"
+                      name="Ref_Patient" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Sexe]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Sexe" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Annee_Naissance]"
+                      dataType="i2"
+                      name="Annee_Naissance" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Ref_Patient]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8"
+                      lineageId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Ref_Patient]"
+                      name="Ref_Patient" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Sexe]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Sexe]"
+                      name="Sexe" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee_Naissance]"
+                      dataType="i2"
+                      lineageId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Annee_Naissance]"
+                      name="Annee_Naissance" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Dim_Patient.Paths[Sortie de colonne dérivée]"
+              endId="Package\DFT Dim_Patient\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\DFT Dim_Patient\colonne derive.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\DFT Dim_Patient.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT Dim_Patient\colonne derive.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT Dim_Patient\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT Dim_Service"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{C7A3D5B8-3BEE-433B-8E4F-C2106E02CA6B}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Dim_Service"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Dim_Service\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[Dim_Service]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Dim_Service\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{B0BB1168-858D-4650-AD89-8CB12B0F6920}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DWH_Hopital]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Code_Service]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="Code_Service"
+                      externalMetadataColumnId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Service]"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Service]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nom_Service]"
+                      cachedDataType="wstr"
+                      cachedLength="80"
+                      cachedName="Nom_Service"
+                      externalMetadataColumnId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Service]"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Service]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Code_Pole]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="Code_Pole"
+                      externalMetadataColumnId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Pole]"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Pole]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nb_Salles_Consult]"
+                      cachedDataType="ui1"
+                      cachedName="Nb_Salles_Consult"
+                      externalMetadataColumnId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Salles_Consult]"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nb_Salles_Consult]" />
+                    <inputColumn
+                      refId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Nom_Pole]"
+                      cachedDataType="wstr"
+                      cachedLength="80"
+                      cachedName="Nom_Pole"
+                      externalMetadataColumnId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Pole]"
+                      lineageId="Package\DFT Dim_Service\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[Nom_Pole]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Service_Key]"
+                      dataType="i4"
+                      name="Service_Key" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Service]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Code_Service" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Service]"
+                      dataType="wstr"
+                      length="80"
+                      name="Nom_Service" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Pole]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Code_Pole" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nom_Pole]"
+                      dataType="wstr"
+                      length="80"
+                      name="Nom_Pole" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Nb_Salles_Consult]"
+                      dataType="ui1"
+                      name="Nb_Salles_Consult" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Dim_Service\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Service\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Service\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Dim_Service\Recherche"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="Recherche"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Code_Pole, Nom_Pole FROM dbo.ODS_Pole</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT Code_Pole, Nom_Pole FROM dbo.ODS_Pole) [refTable]
+where [refTable].[Code_Pole] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Code_Pole" dataType="DT_STR" length="7" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Nom_Pole" dataType="DT_WSTR" length="80" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Pole]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Dim_Service\Recherche.Connections[OleDbConnection]"
+                  connectionManagerID="{8A8191DC-BD0E-4AEA-A52F-38ACD1AA0C95}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_ODS_Hopital]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Dim_Service\Recherche.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Dim_Service\Recherche.Inputs[Entrée de recherche].Columns[Code_Pole]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="Code_Pole"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Pole]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Code_Pole</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Dim_Service\Recherche.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT Dim_Service\Recherche.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[Nom_Pole]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      length="80"
+                      lineageId="Package\DFT Dim_Service\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[Nom_Pole]"
+                      name="Nom_Pole"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">Nom_Pole</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Dim_Service\Recherche.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT Dim_Service\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Dim_Service\Recherche.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT Dim_Service\Recherche.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Service\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Service\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Dim_Service\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Code_Service, Nom_Service, Code_Pole, Nb_Salles_Consult FROM dbo.ODS_Service ORDER BY Code_Service;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Dim_Service\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{8A8191DC-BD0E-4AEA-A52F-38ACD1AA0C95}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_ODS_Hopital]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Service]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Service]"
+                      length="7"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Service]"
+                      name="Code_Service"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Service]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Service]"
+                      length="80"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nom_Service]"
+                      name="Nom_Service"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Pole]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Pole]"
+                      length="7"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Code_Pole]"
+                      name="Code_Pole"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nb_Salles_Consult]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nb_Salles_Consult]"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[Nb_Salles_Consult]"
+                      name="Nb_Salles_Consult"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Service]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Code_Service" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nom_Service]"
+                      dataType="wstr"
+                      length="80"
+                      name="Nom_Service" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Code_Pole]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Code_Pole" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[Nb_Salles_Consult]"
+                      dataType="ui1"
+                      name="Nb_Salles_Consult" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Service]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Service]"
+                      name="Code_Service" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Service]"
+                      dataType="wstr"
+                      length="80"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nom_Service]"
+                      name="Nom_Service" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Pole]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Code_Pole]"
+                      name="Code_Pole" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nb_Salles_Consult]"
+                      dataType="ui1"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[Nb_Salles_Consult]"
+                      name="Nb_Salles_Consult" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Dim_Service.Paths[Sortie de recherche avec correspondance]"
+              endId="Package\DFT Dim_Service\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\DFT Dim_Service\Recherche.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\DFT Dim_Service.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT Dim_Service\Recherche.Inputs[Entrée de recherche]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT Dim_Service\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Dim_Appreciation"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{9373A41C-226B-49FB-863C-30268676E21A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Dim_Appreciation"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B0BB1168-858D-4650-AD89-8CB12B0F6920}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.Dim_Appreciation (Appreciation_Key, Libelle_Appreciation, Ordre_Satisfaction)&#xA;VALUES (0, N'Non renseigné', 9), (1, N'Très satisfait', 1), (2, N'Satisfait', 2),&#xA;       (3, N'Mitigé', 3), (4, N'Insatisfait', 4);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Journal ETL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{40878679-EB4E-4F6F-909F-DAA4A6BC5B57}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Journal ETL"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B0BB1168-858D-4650-AD89-8CB12B0F6920}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.ETL_Log (Id_Execution, Nom_Package, Table_Cible, Nb_Source, Nb_Charge, Statut, Commentaire)&#xA;SELECT CAST(NEWID() AS NVARCHAR(40)), N'Pkg_02_ODS_DWH', v.T, v.S, v.C,&#xA;       CASE WHEN v.S = v.C THEN 'OK' ELSE 'ECART' END, N'Chargement des dimensions'&#xA;FROM (VALUES&#xA;  (N'Dim_Date', 181, (SELECT COUNT(*) FROM dbo.Dim_Date)),&#xA;  (N'Dim_Service', (SELECT COUNT(*) FROM ODS_Hopital.dbo.ODS_Service), (SELECT COUNT(*) FROM dbo.Dim_Service)),&#xA;  (N'Dim_Medecin', (SELECT COUNT(*) FROM ODS_Hopital.dbo.ODS_Medecin), (SELECT COUNT(*) FROM dbo.Dim_Medecin)),&#xA;  (N'Dim_Patient', (SELECT COUNT(*) FROM ODS_Hopital.dbo.ODS_Patient), (SELECT COUNT(*) FROM dbo.Dim_Patient)),&#xA;  (N'Dim_Appreciation', 5, (SELECT COUNT(*) FROM dbo.Dim_Appreciation))&#xA;) AS v (T, S, C);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Vider DWH"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{95D3056F-F70C-4F9F-A2CE-42D63C071ED4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Vider DWH"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B0BB1168-858D-4650-AD89-8CB12B0F6920}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.Fact_Satisfaction;&#xA;DELETE FROM dbo.Fact_Consultation;&#xA;DELETE FROM dbo.Dim_Appreciation;&#xA;DELETE FROM dbo.Dim_Patient;&#xA;DELETE FROM dbo.Dim_Medecin;&#xA;DELETE FROM dbo.Dim_Service;&#xA;DELETE FROM dbo.Dim_Date;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{5F310495-6370-454F-B695-2129B4CB63DD}"
+      DTS:From="Package\SQL - Vider DWH"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\DFT Dim_Date" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{1E99C3E7-5FDD-48A0-A30C-3D9FDEEFA85F}"
+      DTS:From="Package\DFT Dim_Service"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\DFT Dim_Date" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{676D23B3-EBF1-44F1-BFB5-31B4FB383CF6}"
+      DTS:From="Package\DFT Dim_Service"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\DFT Dim_Medecin" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{5E78D50F-9C95-4ADF-B0FE-F34ECB0073B0}"
+      DTS:From="Package\DFT Dim_Medecin"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\DFT Dim_Patient" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{4930B1BC-EBB4-4334-9E43-64309598320B}"
+      DTS:From="Package\DFT Dim_Patient"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 4"
+      DTS:To="Package\SQL - Dim_Appreciation" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{D97C9E5B-0695-40C4-95FB-A62D2998622C}"
+      DTS:From="Package\SQL - Dim_Appreciation"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 5"
+      DTS:To="Package\SQL - Journal ETL" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="160,42"
+          Id="Package\SQL - Vider DWH"
+          TopLeft="23,5.5" />
+        <NodeLayout
+          Size="148,42"
+          Id="Package\DFT Dim_Date"
+          TopLeft="29.5,91" />
+        <NodeLayout
+          Size="159.5,42"
+          Id="Package\DFT Dim_Service"
+          TopLeft="315,96.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="315,114.75">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-137.5,0"
+              Start="0,0"
+              End="-130,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-130,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164.5,42"
+          Id="Package\DFT Dim_Medecin"
+          TopLeft="28.5,168" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="394.75,138.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-284,29.5"
+              Start="0,0"
+              End="-284,22">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.75"
+                    Point2="0,14.75"
+                    Point3="-4,14.75" />
+                  <mssgle:LineSegment
+                    End="-280,14.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-280,14.75"
+                    Point2="-284,14.75"
+                    Point3="-284,18.75" />
+                  <mssgle:LineSegment
+                    End="-284,22" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="158.5,42"
+          Id="Package\DFT Dim_Patient"
+          TopLeft="31,254.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 3]"
+          TopLeft="110.5,210">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.5"
+              Start="0,0"
+              End="0,37">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="245,42"
+          Id="Package\SQL - Dim_Appreciation"
+          TopLeft="0,326" />
+        <NodeLayout
+          Size="245,42"
+          Id="Package\SQL - Journal ETL"
+          TopLeft="9,404" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 4]"
+          TopLeft="110.25,296.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="12.25,29.5"
+              Start="0,0"
+              End="12.25,22">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.75"
+                    Point2="0,14.75"
+                    Point3="4,14.75" />
+                  <mssgle:LineSegment
+                    End="8.25,14.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="8.25,14.75"
+                    Point2="12.25,14.75"
+                    Point3="12.25,18.75" />
+                  <mssgle:LineSegment
+                    End="12.25,22" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 5]"
+          TopLeft="122.5,368">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9,36"
+              Start="0,0"
+              End="9,28.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14"
+                    Point2="0,18"
+                    Point3="4,18" />
+                  <mssgle:LineSegment
+                    End="5,18" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5,18"
+                    Point2="9,18"
+                    Point3="9,22" />
+                  <mssgle:LineSegment
+                    End="9,28.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="103.25,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.5"
+              Start="0,0"
+              End="0,36">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT Dim_Date">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150,42"
+          Id="Package\DFT Dim_Date\Source OLE DB"
+          TopLeft="135,12.5" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\DFT Dim_Date\Destination OLE DB"
+          TopLeft="120.5,127" />
+        <EdgeLayout
+          Id="Package\DFT Dim_Date.Paths[Sortie de source OLE DB]"
+          TopLeft="208,54.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,72.5"
+              Start="0,0"
+              End="0,65">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,65" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Dim_Date\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Dim_Date\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT Dim_Service">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="150,42"
+          Id="Package\DFT Dim_Service\Source OLE DB"
+          TopLeft="229.5,25.5" />
+        <NodeLayout
+          Size="128,42"
+          Id="Package\DFT Dim_Service\Recherche"
+          TopLeft="316.166666666667,103.5" />
+        <EdgeLayout
+          Id="Package\DFT Dim_Service.Paths[Sortie de source OLE DB]"
+          TopLeft="304.5,67.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="75.6666666666667,36"
+              Start="0,0"
+              End="75.6666666666667,28.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14"
+                    Point2="0,18"
+                    Point3="4,18" />
+                  <mssgle:LineSegment
+                    End="71.6666666666667,18" />
+                  <mssgle:CubicBezierSegment
+                    Point1="71.6666666666667,18"
+                    Point2="75.6666666666667,18"
+                    Point3="75.6666666666667,22" />
+                  <mssgle:LineSegment
+                    End="75.6666666666667,28.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171,42"
+          Id="Package\DFT Dim_Service\Destination OLE DB"
+          TopLeft="48.8333333333333,123.5" />
+        <EdgeLayout
+          Id="Package\DFT Dim_Service.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="316.166666666667,124.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-96.3333333333333,20"
+              Start="0,0"
+              End="-88.8333333333333,20">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-44.1666666666667,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-44.1666666666667,0"
+                    Point2="-48.1666666666667,0"
+                    Point3="-48.1666666666667,4" />
+                  <mssgle:LineSegment
+                    End="-48.1666666666667,16" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-48.1666666666667,16"
+                    Point2="-48.1666666666667,20"
+                    Point3="-52.1666666666667,20" />
+                  <mssgle:LineSegment
+                    End="-88.8333333333333,20" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-139.843678385417,-17.609375,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Dim_Service\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Dim_Service\Recherche">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Dim_Service\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT Dim_Medecin">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150,42"
+          Id="Package\DFT Dim_Medecin\Source OLE DB"
+          TopLeft="317.5,25.5" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\DFT Dim_Medecin\Destination OLE DB"
+          TopLeft="293.5,110.166666666667" />
+        <EdgeLayout
+          Id="Package\DFT Dim_Medecin.Paths[Sortie de source OLE DB]"
+          TopLeft="392.5,67.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-13.5,42.6666666666667"
+              Start="0,0"
+              End="-13.5,35.1666666666667">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.3333333333333" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.3333333333333"
+                    Point2="0,21.3333333333333"
+                    Point3="-4,21.3333333333333" />
+                  <mssgle:LineSegment
+                    End="-9.5,21.3333333333333" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-9.5,21.3333333333333"
+                    Point2="-13.5,21.3333333333333"
+                    Point3="-13.5,25.3333333333333" />
+                  <mssgle:LineSegment
+                    End="-13.5,35.1666666666667" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Dim_Medecin\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Dim_Medecin\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT Dim_Patient">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150,42"
+          Id="Package\DFT Dim_Patient\Source OLE DB"
+          TopLeft="322.857142857143,29.5714285714286" />
+        <NodeLayout
+          Size="147.5,42"
+          Id="Package\DFT Dim_Patient\colonne derive"
+          TopLeft="322.642857142857,99.7857142857143" />
+        <EdgeLayout
+          Id="Package\DFT Dim_Patient.Paths[Sortie de source OLE DB]"
+          TopLeft="397.125,71.5714285714286">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28.2142857142857"
+              Start="0,0"
+              End="0,20.7142857142857">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.7142857142857" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171,42"
+          Id="Package\DFT Dim_Patient\Destination OLE DB"
+          TopLeft="297.642857142857,178.357142857143" />
+        <EdgeLayout
+          Id="Package\DFT Dim_Patient.Paths[Sortie de colonne dérivée]"
+          TopLeft="396.392857142857,141.785714285714">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-13.25,36.5714285714286"
+              Start="0,0"
+              End="-13.25,29.0714285714286">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.2857142857143" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.2857142857143"
+                    Point2="0,18.2857142857143"
+                    Point3="-4,18.2857142857143" />
+                  <mssgle:LineSegment
+                    End="-9.25,18.2857142857143" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-9.25,18.2857142857143"
+                    Point2="-13.25,18.2857142857143"
+                    Point3="-13.25,22.2857142857143" />
+                  <mssgle:LineSegment
+                    End="-13.25,29.0714285714286" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Dim_Patient\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT Dim_Patient\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

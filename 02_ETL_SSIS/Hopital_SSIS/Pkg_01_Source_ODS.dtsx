@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="Pkg_01_Source_ODS"
   DTS:PackageType="5"
-  DTS:VersionBuild="9"
-  DTS:VersionGUID="{02D2DA63-F889-46A3-B82C-1B9C441CA569}">
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{13F9B2B9-AD7E-41B1-84B9-11249DD1BD1F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -30,7 +30,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="C:\Users\DELL\Documents\GitHub\projet-bi03-hopital\01_Base_de_donnees\enquetes_satisfaction_hopital.csv">
+          DTS:ConnectionString="C:\Users\DELL\Documents\projet-bi03-hopital\01_Base_de_donnees\enquetes_satisfaction_hopital.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ref_Enquete"
-              DTS:DTSID="{E383E396-EFD8-491A-A46F-762ED5D5C328}"
+              DTS:DTSID="{F65BC2D6-7F96-4A16-9ED7-50CDE55C3FBF}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ref_Consultation"
-              DTS:DTSID="{54E01624-C978-46F2-9EC7-17FB636A195A}"
+              DTS:DTSID="{F062D8FA-882B-42B6-8DC7-0E6DBCFFD79E}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -57,7 +57,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Code_Service"
-              DTS:DTSID="{0D190A9C-935D-4239-864D-0A7DF03F162C}"
+              DTS:DTSID="{159A9B7C-0F97-4B99-8364-0F1488887230}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,7 +66,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Date_Enquete"
-              DTS:DTSID="{74F0AD64-4FA5-46B1-BCFC-B5A1EEDF4CB1}"
+              DTS:DTSID="{3E07AD46-B3C1-4E70-BAF2-DF21D6A124C0}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Note_Accueil"
-              DTS:DTSID="{56BC01FA-B4B7-45DD-A9D6-8788BAFE835C}"
+              DTS:DTSID="{ECFEF4CD-19BE-451F-80A4-3B279B2E042F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -84,7 +84,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Note_Attente"
-              DTS:DTSID="{A3E3D6CF-A8FD-4D53-8FC5-7F3DCB8182F6}"
+              DTS:DTSID="{596DF24E-63B5-4021-9CC9-CBC01F3027E2}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -93,7 +93,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Note_Prise_Charge"
-              DTS:DTSID="{89B586CD-FDF1-4072-BB82-40A786B035DB}"
+              DTS:DTSID="{DB446DB8-B46E-493E-AD8F-7682C20AE75E}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -102,7 +102,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Appreciation_Globale"
-              DTS:DTSID="{E13AA232-4695-4581-9645-F14AE0E3C349}"
+              DTS:DTSID="{B272EB51-683A-4B1F-9077-C83508AD1D37}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -3100,15 +3100,15 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="165.5,41.5"
+          Size="165.333333333334,41.3333333333334"
           Id="Package\DFT CSV enquetes"
           TopLeft="257.642857615741,20.9705882480297" />
         <NodeLayout
-          Size="184,41.5"
+          Size="184,41.3333333333334"
           Id="Package\DFT Tables OLTP-ODS"
           TopLeft="25.7142857690247,152.941176336529" />
         <NodeLayout
-          Size="156,41.5"
+          Size="156,41.3333333333334"
           Id="Package\SQL - Vider ODS"
           TopLeft="21.9285714635435,5.5" />
         <EdgeLayout
@@ -3188,15 +3188,15 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="178.5,41.5"
+          Size="178.666666666667,41.3333333333334"
           Id="Package\DFT CSV enquetes\Source du fichier plat"
           TopLeft="5.5,5.5" />
         <NodeLayout
-          Size="179,41.5"
+          Size="178.666666666667,41.3333333333334"
           Id="Package\DFT CSV enquetes\Destination OLE DB 1"
           TopLeft="263.499996602535,21.5000002086163" />
         <NodeLayout
-          Size="188,41.5"
+          Size="188,41.3333333333334"
           Id="Package\DFT CSV enquetes\Conversion de données"
           TopLeft="35.5,113.499998837709" />
         <EdgeLayout

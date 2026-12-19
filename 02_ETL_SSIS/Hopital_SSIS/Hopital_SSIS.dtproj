@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-I8PFHQQ</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA1QeyoMJREEqZWSUbs/2lKgAAAAACAAAAAAAQZgAAAAEAACAAAADAQ2YMsEz5OR9M55YrErdT3PQc17vuBoAo9WF0R9h4DgAAAAAOgAAAAAIAACAAAAAAHyjhKxVMHwYTx2tmMqmtYGFQ9qHnniizHFGQAX+4cpAAAABQfrCvtVDeNUVJ+LQqSxlN+yEaZasRyds/KomqI7/krODGBgAoL5xR5IvWzAeO2MkhtTRyb1V4I0/Kt/YgrS3eR3DCI9/xlxiZ7u/7+lbzcYRLPDTpSxfWGMfuTABo3YuYbIDbv5Rwm9UcoKaGBdnb6AwOjWm9ysBPThZ5NeKkgORFYFqD8WdMBk6Y30CDV/FAAAAAYmZML2YnUo58uYomxj99QIyj+M0C/FMbyA6symCt6dAN01tjfqz9oaGGCC74JO4Ker56KXpP+ethrgwaCC2few==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA1QeyoMJREEqZWSUbs/2lKgAAAAACAAAAAAAQZgAAAAEAACAAAAB5Joi1Y8lnpG3oPvtw+uX2gmjtd12moRlWEcATlgKbFwAAAAAOgAAAAAIAACAAAAAgXRI8m1LyHm1UFOCYhmJDoByTWzBmqgVB1Zl2eDtb95AAAADnVcdKk03xPyJ2c1NAtD4KeQaqKNuAetRX5qEBH3NwliE3O+GYPlf2D4gaY/bhoeOrJDhZK9cw6ZDaLVFRpAEHj9q4xo9CJrieX5lECoS1wTATToDCQ80TIblsE58VbVqVR57NSKB+j71vpvOesApVJSUfxp7P6BS3fLIdKlIbYSSmr401ZCmBxhtu2OLLOpFAAAAA/E5S8uRl/8p2T7EuD6jRiuQABf2xQITuQuQrC3Lfs1tMJ+5B37X2cAlSLaUc9BPCfTsbx7ozIpnZMq8kLU1XnQ==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -492,10 +492,10 @@
                 <SSIS:Property SSIS:Name="Name">Pkg_01_Source_ODS</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">10</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">13</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{13F9B2B9-AD7E-41B1-84B9-11249DD1BD1F}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{0FFF89B3-BEEA-4F8A-A745-C2DB01996AE0}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -573,7 +573,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">C:\Users\DELL\Documents\projet-bi03-hopital\01_Base_de_donnees\enquetes_satisfaction_hopital.csv</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">C:\TP_Hopital\enquetes_satisfaction_hopital.csv</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -706,10 +706,10 @@
                 <SSIS:Property SSIS:Name="Name">Pkg_02_ODS_DWH</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">9</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">11</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{A01D2A99-7C67-42A9-B9AD-A8C91A40CC19}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{6E284CBD-49FF-409A-848F-7FDBE5531288}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>

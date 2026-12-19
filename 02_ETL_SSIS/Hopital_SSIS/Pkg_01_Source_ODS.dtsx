@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="Pkg_01_Source_ODS"
   DTS:PackageType="5"
-  DTS:VersionBuild="10"
-  DTS:VersionGUID="{13F9B2B9-AD7E-41B1-84B9-11249DD1BD1F}">
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{0FFF89B3-BEEA-4F8A-A745-C2DB01996AE0}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -30,7 +30,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="C:\Users\DELL\Documents\projet-bi03-hopital\01_Base_de_donnees\enquetes_satisfaction_hopital.csv">
+          DTS:ConnectionString="C:\TP_Hopital\enquetes_satisfaction_hopital.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ref_Enquete"
-              DTS:DTSID="{F65BC2D6-7F96-4A16-9ED7-50CDE55C3FBF}"
+              DTS:DTSID="{231D9A8B-F3C0-4837-94AE-1836933DB79B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ref_Consultation"
-              DTS:DTSID="{F062D8FA-882B-42B6-8DC7-0E6DBCFFD79E}"
+              DTS:DTSID="{97C8D86C-53BD-40D0-A112-5CE335CF93D0}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -57,7 +57,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Code_Service"
-              DTS:DTSID="{159A9B7C-0F97-4B99-8364-0F1488887230}"
+              DTS:DTSID="{4F803BBC-076A-4D15-BA97-CAC11B1C306B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,7 +66,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Date_Enquete"
-              DTS:DTSID="{3E07AD46-B3C1-4E70-BAF2-DF21D6A124C0}"
+              DTS:DTSID="{1271017B-D265-46DE-A025-FBAAB2C26ECD}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Note_Accueil"
-              DTS:DTSID="{ECFEF4CD-19BE-451F-80A4-3B279B2E042F}"
+              DTS:DTSID="{8DB2C7AF-4B36-4B90-AF81-365507993511}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -84,7 +84,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Note_Attente"
-              DTS:DTSID="{596DF24E-63B5-4021-9CC9-CBC01F3027E2}"
+              DTS:DTSID="{B799F7CA-C291-48DF-A38C-80A364322167}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -93,7 +93,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Note_Prise_Charge"
-              DTS:DTSID="{DB446DB8-B46E-493E-AD8F-7682C20AE75E}"
+              DTS:DTSID="{FF0E6581-A28E-45AD-8F5C-804BDD40E777}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -102,7 +102,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Appreciation_Globale"
-              DTS:DTSID="{B272EB51-683A-4B1F-9077-C83508AD1D37}"
+              DTS:DTSID="{DED552A3-B448-49DE-B104-81E9C968117D}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>

@@ -1,0 +1,101 @@
+Projet BI 03 — Analyse de l’activité et de la qualité des services
+hospitaliers
+Durée : 5 semaines
+
+1. Contexte professionnel et problématique
+Le projet s'inscrit dans le cadre des activités d'un établissement hospitalier disposant de plusieurs services
+assurant des consultations médicales auprès des patients.
+Dans le cadre de son fonctionnement quotidien, l'établissement organise les rendez-vous et assure l'accueil et la
+prise en charge des patients dans les différents services de consultation. Son système d'information opérationnel
+enregistre notamment les références administratives des patients, les rendez-vous programmés, les dates et
+heures d'arrivée ainsi que les heures effectives de prise en charge. Ces informations permettent aux responsables
+de suivre l'activité des services, le nombre de consultations réalisées et les délais d'attente des patients.
+Parallèlement, la cellule qualité de l'établissement réalise des enquêtes de satisfaction auprès de certains patients
+à l'issue de leur consultation. Ces enquêtes portent notamment sur les conditions d'accueil, les délais d'attente et la
+qualité perçue de la prise en charge. Les réponses sont conservées dans un fichier distinct du système de gestion
+des consultations. Toutefois, les données provenant des deux sources peuvent présenter des incohérences de
+références, des différences de formats ou des valeurs manquantes, nécessitant des opérations de contrôle et
+d'harmonisation avant leur exploitation.
+La direction souhaite disposer d'une vision consolidée du fonctionnement des services afin d'analyser l'évolution
+de l'activité de consultation, d'évaluer les délais d'attente et de comparer les performances organisationnelles des
+différents services. Elle souhaite également confronter ces indicateurs aux appréciations exprimées par les
+patients afin d'identifier les services ou les périodes nécessitant des actions d'amélioration de l'accueil et de
+l'organisation des consultations. Les analyses attendues concernent exclusivement les aspects organisationnels et
+la qualité perçue des services, sans porter sur les diagnostics ou les décisions médicales.
+Dans ce contexte, le projet consiste à concevoir et à mettre en œuvre une solution de Business Intelligence
+permettant de répondre à ces besoins décisionnels. Cette solution devra couvrir l'analyse des besoins, la
+modélisation du système opérationnel, l'intégration des données issues des deux sources, la conception d'un
+entrepôt de données et la restitution d'indicateurs pertinents pour l'aide à la décision.
+
+2. Sources et périmètre des données
+Source 1 — Base opérationnelle OLTP à concevoir, implémenter et alimenter : Services, consultations, références
+anonymisées des patients, rendez-vous et horaires de prise en charge. Les étudiants identifient les entités, les
+attributs, les associations et les règles de gestion.
+Source 2 — Fichier externe fourni « enquetes_satisfaction_hopital.csv » : registre indépendant contenant
+Ref_Enquete, Ref_Consultation, Code_Service, Date_Enquete, Note_Accueil, Note_Attente, Note_Prise_Charge,
+Appreciation_Globale. Ce fichier fait autorité pour les enregistrements externes et ne doit pas être reproduit
+artificiellement dans l’OLTP.
+
+UMMTO FGE Département Informatique 2026/2027
+4 Ing – IA
+Module BI
+
+Equipe de formation S. Lazib R. Lachi 2/ 3
+Convention de rapprochement : les références valides du CSV utilisent CON-001 à CON-060 pour Ref_Consultation
+et SRV-001 à SRV-012 pour Code_Service. Ces références devront exister dans la base OLTP simulée. Certaines
+lignes du CSV enfreignent volontairement ces conventions.
+Période étudiée : janvier à juin 2026. Les étudiants expliciteront les hypothèses de simulation et les contraintes de
+cohérence entre les sources. Les identifiants sont des références techniques, non des données nominatives.
+
+3. Besoins décisionnels
+• Comment évolue le nombre de consultations par service et période ?
+• Quels services présentent les attentes moyennes les plus élevées ?
+• Comment varient les notes de satisfaction par service ?
+• Quelles différences observe-t-on entre attente mesurée et appréciation de l’attente ?
+• Quels services pourraient bénéficier d’une amélioration organisationnelle ?
+
+4. Travaux demandés
+A. Analyse et système opérationnel
+1. Identifier les principales entités, leurs attributs et associations ; formaliser les règles de gestion ;
+2. Produire un modèle conceptuel puis un modèle relationnel avec clés et contraintes ;
+3. Implémenter la base OLTP et l’alimenter avec des données cohérentes compatibles avec le fichier externe.
+B. Modélisation multidimensionnelle
+1. Identifier les processus analytiques et leur granularité ;
+2. Définir faits, mesures, dimensions et hiérarchies ;
+3. Concevoir un modèle décisionnel limité à deux tables de faits au maximum ;
+4. Identifier les dimensions communes et justifier leur conformité (définitions, attributs, hiérarchies, règles
+de gestion et clés).
+5. Produire le schéma logique et implémenter l’entrepôt.
+C. Intégration des données (ETL)
+1. Extraire les données des deux sources et utiliser une zone de staging pour leur préparation ;
+2. Harmoniser les formats, vérifier la cohérence des référentiels et détecter les valeurs manquantes, les
+doublons et les valeurs invalides ;
+3. Définir et appliquer les règles de correction, de rejet ou de mise en quarantaine des données présentant
+des anomalies ;
+4. Charger les dimensions et les tables de faits en respectant la granularité définie et en évitant les doublons
+susceptibles d'entraîner un double comptage ;
+5. Journaliser les traitements ETL (opérations effectuées, nombre d'enregistrements traités, erreurs et
+rejets) et assurer la reproductibilité du processus en cas de réexécution.
+D. Exploitation décisionnelle
+1. Réaliser cinq requêtes analytiques ;
+2. Définir et calculer quatre KPI pertinents ;
+3. Construire un tableau de bord synthétique et formuler au moins trois recommandations argumentées. Les
+limites des comparaisons et les hypothèses de calcul doivent être explicitées..
+
+UMMTO FGE Département Informatique 2026/2027
+4 Ing – IA
+Module BI
+
+Equipe de formation S. Lazib R. Lachi 3/ 3
+5. Contraintes techniques
+Les étudiants peuvent utiliser les outils abordés en TP. Les choix techniques seront justifiés et les résultats
+reproductibles. Le fichier CSV brut sera conservé intact ; les corrections seront appliquées dans le traitement ETL.
+Un second chargement incrémental peut être présenté comme approfondissement facultatif.
+
+6. Livrables et évaluation
+• Rapport : contexte, besoins, modèles OLTP et décisionnel, dimensions conformes, ETL, qualité, indicateurs et
+recommandations.
+• Scripts et données : création/alimentation OLTP, entrepôt, ETL, contrôles et requêtes.
+• Tableau de bord, notice de reproduction et bilan chiffré des anomalies corrigées, rejetées ou mises en
+quarantaine.
+• Présentation orale et démonstration de la solution.

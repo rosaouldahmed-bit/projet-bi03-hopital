@@ -1,17 +1,17 @@
-﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="148b3270-7c01-4996-a010-f4b863582789" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="e9fa88c3-dd69-47a0-9f0c-de659f257e4d" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
   <ID>Cube_Hopital</ID>
   <MeasureGroups>
     <MeasureGroup>
       <ID>Fact Consultation</ID>
       <Partitions>
-        <Partition dwd:design-time-name="40d0e32f-a0c3-47d9-b14e-d0d9dd59bff1">
+        <Partition dwd:design-time-name="a999cef6-139f-48c8-af39-f8629e34c0b8">
           <ID>Fact Consultation</ID>
           <Name>Fact Consultation</Name>
           <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
           <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
           <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
           <State>Unprocessed</State>
-          <Source xsi:type="DsvTableBinding" dwd:design-time-name="f342500d-d557-4273-a584-663412a9f16e">
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="65de27da-6169-4ceb-aae6-5437cf4a3366">
             <DataSourceViewID>Vue_Hopital</DataSourceViewID>
             <TableID>dbo_Fact_Consultation</TableID>
           </Source>
@@ -24,14 +24,34 @@
     <MeasureGroup>
       <ID>Fact Satisfaction</ID>
       <Partitions>
-        <Partition dwd:design-time-name="bd1d40d6-f086-41d3-b217-e4698a47fb85">
+        <Partition dwd:design-time-name="1535ddd6-5460-4b47-ad51-15fa5cd2592a">
           <ID>Fact Satisfaction</ID>
           <Name>Fact Satisfaction</Name>
           <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
           <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
           <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
           <State>Unprocessed</State>
-          <Source xsi:type="DsvTableBinding" dwd:design-time-name="30a2b39a-2fba-4c7f-bb25-d01ae41b4808">
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="38d8770c-cf05-423e-b7ca-c14ed0a3f5e3">
+            <DataSourceViewID>Vue_Hopital</DataSourceViewID>
+            <TableID>dbo_Fact_Satisfaction</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Satisfaction</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="b22cd9a7-3c48-40aa-a13e-84096fb7e761">
+          <ID>Fact Satisfaction</ID>
+          <Name>Fact Satisfaction</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="ed06d220-6bb0-4f56-8cfd-fad87de33b7c">
             <DataSourceViewID>Vue_Hopital</DataSourceViewID>
             <TableID>dbo_Fact_Satisfaction</TableID>
           </Source>

@@ -127,7 +127,7 @@ Services jugés **prioritaires** (attente supérieure à la moyenne **et** atten
 
 | Livrable | Emplacement |
 |---|---|
-| Rapport du projet | À COMPLÉTER |
+| Rapport du projet | `06_Documentation/Rapport_Projet_BI03.pdf` |
 | Tableau de bord | `05_Rapports/Exports/Hopital_Tableau_de_bord_Cube.pbix` |
 | Export PDF du tableau de bord | `05_Rapports/Exports/Hopital_Tableau_de_bord.pdf` |
 | Captures d'écran | `06_Documentation/Captures/` |

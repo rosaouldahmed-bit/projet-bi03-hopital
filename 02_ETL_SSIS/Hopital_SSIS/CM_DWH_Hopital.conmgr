@@ -7,6 +7,6 @@
     <DTS:ConnectionManager
       DTS:ConnectRetryCount="1"
       DTS:ConnectRetryInterval="5"
-      DTS:ConnectionString="Data Source=localhost;Initial Catalog=DW_Hopital;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Hopital_SSIS-{B0BB1168-858D-4650-AD89-8CB12B0F6920}localhost.DW_Hopital;Auto Translate=False;" />
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=DW_Hopital;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Hopital_SSIS-{B0BB1168-858D-4650-AD89-8CB12B0F6920}localhost.DW_Hopital;" />
   </DTS:ObjectData>
 </DTS:ConnectionManager>

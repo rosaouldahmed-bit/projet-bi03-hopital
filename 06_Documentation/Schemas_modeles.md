@@ -1,6 +1,6 @@
 # Schémas des modèles – Projet BI 03
 
-Ces diagrammes s'affichent directement sur GitHub (format Mermaid). Pour le rapport, faire une capture d'écran depuis la page GitHub, ou coller le code dans https://mermaid.live pour exporter une image PNG ou SVG.
+Ces diagrammes s'affichent directement sur GitHub (format Mermaid). 
 
 ## 1. Modèle relationnel de la base opérationnelle Hopital_OLTP
 

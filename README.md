@@ -56,8 +56,6 @@ Les deux faits ne sont jamais agrégés dans la même jointure : chacun est agr�
 
 ## Comment reproduire le projet sur un autre PC
 
-> GitHub partage les **fichiers**, pas les bases de données ni les logiciels. Chaque membre doit refaire ces étapes sur son propre PC.
-
 ### 1. Prérequis
 
 - SQL Server avec SSMS, Visual Studio 2022 avec les extensions SSIS et Analysis Services, une instance SSAS multidimensionnelle, Power BI Desktop, Python 3 avec `pip install pyodbc`.

@@ -1,6 +1,6 @@
 # Bilan chiffré des anomalies du fichier enquetes_satisfaction_hopital.csv
 
-Valeurs vérifiées en rejouant les règles de `usp_Preparer_Staging` sur le CSV et sur l'OLTP simulé (graine 20260101). À confirmer par le script `09_Controles_Faits.sql` après exécution de Pkg_03.
+Valeurs vérifiées en rejouant les règles de `usp_Preparer_Staging` sur le CSV et sur l'OLTP simulé (graine 20260101). Valeurs confirmées par le script `09_Controles_Faits.sql` après exécution de Pkg_03 (95 VALIDE, 4 QUARANTAINE, 1 REJET).
 
 ## Synthèse
 
@@ -33,5 +33,5 @@ Valeurs vérifiées en rejouant les règles de `usp_Preparer_Staging` sur le CSV
 ## Limites à signaler dans le rapport
 
 1. **Date ambiguë.** `04/05/2026` peut se lire 4 mai ou 5 avril. La lecture JJ/MM/AAAA (usage algérien, cohérente avec `15-06-2026`) est retenue ; la consultation CON-035 a été simulée le 05/04/2026, ce qui rend les deux lectures compatibles.
-2. **Consultations enquêtées plusieurs fois.** 39 consultations ont deux réponses (78 lignes). Les deux sont conservées (grain : une réponse) ; on n'agrège jamais les deux faits dans une même jointure, et le taux de couverture compte les consultations distinctes.
+2. **Consultations enquêtées plusieurs fois.** 39 consultations ont deux réponses dans le CSV brut (78 lignes), dont 37 parmi les 95 réponses chargées dans Fact_Satisfaction (74 lignes). Les deux sont conservées (grain : une réponse) ; on n'agrège jamais les deux faits dans une même jointure, et le taux de couverture compte les consultations distinctes.
 3. **Notes et appréciation globale incohérentes.** Le fichier est synthétique : par exemple ENQ-005 a les notes 1 / 1 / 1 et l'appréciation « Satisfait », ENQ-020 a 1 / 1 / 1 et « Très satisfait ». Le KPI « taux de satisfaction globale » doit être présenté avec cette réserve.

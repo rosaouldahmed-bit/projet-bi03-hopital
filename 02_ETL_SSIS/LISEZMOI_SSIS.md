@@ -6,7 +6,7 @@ Ce dossier contient les trois packages de l'ETL, construits comme dans les guide
 |---|---|---|
 | `Pkg_01_Source_ODS.dtsx` | Hopital_OLTP (6 tables) et CSV d'enquêtes → ODS_Hopital (copie brute) | TP2 BI03 |
 | `Pkg_02_ODS_DWH.dtsx` | ODS_Hopital → 5 dimensions de DW_Hopital + journal ETL_Log | TP3 BI03 Partie 1 |
-| `Pkg_03_ODS_Faits.dtsx` | Staging et qualité du CSV → Fact_Consultation et Fact_Satisfaction + journal | TP3 BI03 Partie 2 |
+| `Pkg_03_ODS_Faits (1).dtsx` | Staging et qualité du CSV → Fact_Consultation et Fact_Satisfaction + journal | TP3 BI03 Partie 2 |
 
 
 ## 1. Prérequis

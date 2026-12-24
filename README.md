@@ -41,8 +41,8 @@ Construire une chaîne décisionnelle complète (source → ODS → entrepôt �
 | `02_ETL_SSIS` | Projet SSIS `Hopital_SSIS` (Pkg_01, Pkg_02, Pkg_03), script de staging qualité (`07`), ETL de secours en SQL pur (`ETL_SQL_planB`), notice `LISEZMOI_SSIS.md` |
 | `03_Data_Warehouse` | Création du DW (`04`), journal ETL (`05`), contrôles des dimensions (`06`), chargement des faits (`08`), contrôles des faits (`09`), requêtes et KPI (`10`) |
 | `04_SSAS_OLAP` | Projet du cube `Hopital_Cube` (vue de source, 5 dimensions, 3 groupes de mesures, 10 membres calculés) |
-| `05_Rapports/Exports` | Tableau de bord Power BI (`.pbix`), son export PDF, résultats des requêtes (`Resultats_Etape7`) |
-| `06_Documentation` | Énoncé, schémas des modèles, bilan des anomalies du CSV, captures d'écran, guides des TP |
+| `05_Rapports` | PowerPoint de la soutenance ; dans `Exports` : tableau de bord Power BI (`.pbix`), son export PDF, résultats des requêtes (`Resultats_Etape7`) |
+| `06_Documentation` | Énoncé, schémas des modèles (MCD, relationnel, constellation, flux ETL), bilan des anomalies du CSV, captures d'écran |
 
 ## Modèle de l'entrepôt (DW_Hopital)
 
@@ -131,6 +131,7 @@ Services jugés **prioritaires** (attente supérieure à la moyenne **et** atten
 | Tableau de bord | `05_Rapports/Exports/Hopital_Tableau_de_bord_Cube.pbix` |
 | Export PDF du tableau de bord | `05_Rapports/Exports/Hopital_Tableau_de_bord.pdf` |
 | Captures d'écran | `06_Documentation/Captures/` |
+| Présentation orale (PowerPoint) | `05_Rapports/Presentation_Projet_BI03.pptx` |
 
 ## Limites
 

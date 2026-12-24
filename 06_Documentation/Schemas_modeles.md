@@ -2,7 +2,39 @@
 
 Ces diagrammes s'affichent directement sur GitHub (format Mermaid). 
 
-## 1. Modèle relationnel de la base opérationnelle Hopital_OLTP
+## 1. Modèle conceptuel (MCD) de la base opérationnelle Hopital_OLTP
+
+Entités, associations et cardinalités (notation Merise : # = identifiant, / = attribut calculé).
+
+```mermaid
+flowchart TB
+    POLE["POLE<br/># Code_Pole<br/>Nom_Pole"]
+    SERVICE["SERVICE<br/># Code_Service<br/>Nom_Service<br/>Nb_Salles_Consult"]
+    MEDECIN["MEDECIN<br/># Id_Medecin<br/>Matricule<br/>Grade"]
+    PATIENT["PATIENT<br/># Ref_Patient<br/>Sexe<br/>Annee_Naissance"]
+    RDV["RENDEZ_VOUS<br/># Ref_RDV<br/>Date_RDV, Heure_RDV<br/>Type_RDV, Statut_RDV"]
+    CONS["CONSULTATION<br/># Ref_Consultation<br/>Arrivee, Prise_Charge, Fin<br/>/Delai_Attente, /Duree"]
+
+    A1([Regrouper])
+    A2([Appartenir])
+    A3([Concerner])
+    A4([Assurer])
+    A5([Prendre])
+    A6([Donner lieu])
+
+    POLE ---|"1,n"| A1 ---|"1,1"| SERVICE
+    SERVICE ---|"1,n"| A2 ---|"1,1"| MEDECIN
+    SERVICE ---|"0,n"| A3 ---|"1,1"| RDV
+    MEDECIN ---|"0,n"| A4 ---|"1,1"| RDV
+    PATIENT ---|"1,n"| A5 ---|"1,1"| RDV
+    RDV ---|"0,1"| A6 ---|"1,1"| CONS
+```
+
+Lecture : un pôle regroupe un ou plusieurs services ; un service emploie un ou plusieurs médecins ; un rendez-vous concerne un seul service, est assuré par un seul médecin et pris par un seul patient ; un rendez-vous donne lieu à au plus une consultation (seulement s'il est honoré).
+
+Contrainte d'intégrité : le médecin d'un rendez-vous appartient au service concerné par ce rendez-vous.
+
+## 2. Modèle relationnel (MLD) de la base opérationnelle Hopital_OLTP
 
 Script : `01_Base_de_donnees/01_Hopital_OLTP_creation.sql`
 
@@ -57,7 +89,7 @@ erDiagram
     }
 ```
 
-## 2. Schéma en constellation de l'entrepôt DW_Hopital
+## 3. Schéma en constellation de l'entrepôt DW_Hopital
 
 Script : `03_Data_Warehouse/Scripts_SQL/04_DW_Hopital.sql`. Deux tables de faits ; `Dim_Date`, `Dim_Service` et `Dim_Medecin` sont des **dimensions conformes** (partagées par les deux faits).
 
@@ -137,7 +169,7 @@ erDiagram
     }
 ```
 
-## 3. Architecture du flux ETL
+## 4. Architecture du flux ETL
 
 ```mermaid
 flowchart LR
